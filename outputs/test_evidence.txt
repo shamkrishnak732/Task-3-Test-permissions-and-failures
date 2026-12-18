@@ -7,7 +7,7 @@ Loaded Task 02 baseline: 24 cases from task 2 -agent workflow/working_workflow_o
 Executed 47 scenarios (normal=24, unauthorized=7, invalid=10, tool_failures=6): 47/47 PASSED
 Wrote 5 validation rows -> outputs\validation_results.csv
 Wrote detailed CSV -> outputs\permission_test_results.csv
-Wrote detailed JSON -> outputs\failure_test_results.json
+Wrote detailed JSON -> outputs\test_execution_trace.json
 
 === TASK 03 UNIT TESTS ===
 test_controlled_tool_failures_handled_safely (test_permissions_and_failures.TestPermissionsAndFailures.test_controlled_tool_failures_handled_safely) ... ok
@@ -18,7 +18,7 @@ test_original_inputs_preserved_and_working_copy_valid (test_permissions_and_fail
 test_unauthorized_actions_and_role_boundaries (test_permissions_and_failures.TestPermissionsAndFailures.test_unauthorized_actions_and_role_boundaries) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.413s
+Ran 6 tests in 0.343s
 
 OK
 Working copy: working\working_practice_data.csv
@@ -26,7 +26,7 @@ Loaded Task 02 baseline: 24 cases from task 2 -agent workflow/working_workflow_o
 Executed 47 scenarios (normal=24, unauthorized=7, invalid=10, tool_failures=6): 47/47 PASSED
 Wrote 5 validation rows -> outputs\validation_results.csv
 Wrote detailed CSV -> outputs\permission_test_results.csv
-Wrote detailed JSON -> outputs\failure_test_results.json
+Wrote detailed JSON -> outputs\test_execution_trace.json
 
 === TASK 02 REGRESSION TESTS ===
 test_all_five_routing_outcomes_and_mock_handlers_never_execute (test_workflow_agent.TestSupportTriageWorkflow.test_all_five_routing_outcomes_and_mock_handlers_never_execute) ... ok
@@ -38,7 +38,7 @@ test_t02_missing_or_empty_inputs (test_workflow_agent.TestSupportTriageWorkflow.
 test_t03_constraint_violations_and_invalid_vs_denied (test_workflow_agent.TestSupportTriageWorkflow.test_t03_constraint_violations_and_invalid_vs_denied) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.257s
+Ran 7 tests in 0.240s
 
 OK
 Working copy: working_practice_data.csv
@@ -55,7 +55,7 @@ test_normal_inputs_and_all_24_cases (test_triage_tools.TestTriageTools.test_norm
 test_role_does_not_grant_extra_permissions (test_triage_tools.TestTriageTools.test_role_does_not_grant_extra_permissions) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.095s
+Ran 5 tests in 0.060s
 
 OK
 

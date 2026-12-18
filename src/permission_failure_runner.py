@@ -47,7 +47,8 @@ def _resolve_sibling(env_var: str, candidates: tuple[str, ...]) -> Path:
 
 
 TASK1_ROOT = _resolve_sibling(
-    "TASK1_PROJECT_ROOT", ("bounded-tools_project", "Task-01-Bounded-Tools")
+    "TASK1_PROJECT_ROOT",
+    ("bounded-tools_project", "Define-bounded-tools-TASK-1", "Task-01-Bounded-Tools"),
 )
 TASK2_ROOT = _resolve_sibling(
     "TASK2_PROJECT_ROOT",
@@ -69,7 +70,7 @@ WORKING_PRACTICE_CSV = WORKING_DIR / "working_practice_data.csv"
 OUTPUTS_DIR = TASK3_ROOT / "outputs"
 VALIDATION_RESULTS_CSV = OUTPUTS_DIR / "validation_results.csv"
 PERMISSION_TEST_RESULTS_CSV = OUTPUTS_DIR / "permission_test_results.csv"
-FAILURE_TEST_RESULTS_JSON = OUTPUTS_DIR / "failure_test_results.json"
+TEST_EXECUTION_TRACE_JSON = OUTPUTS_DIR / "test_execution_trace.json"
 
 
 def _load_module(module_name: str, file_path: Path, hint: str) -> Any:
@@ -87,19 +88,19 @@ def _load_module(module_name: str, file_path: Path, hint: str) -> Any:
     return module
 
 
-# Load Task 01 first, then Task 02.
-if os.environ.get("TASK1_PROJECT_ROOT", "").strip():
-    os.environ["TASK1_PROJECT_ROOT"] = str(TASK1_ROOT)
+# Load Task 01 first, and propagate resolved TASK1_ROOT so Task 02 finds it seamlessly.
+if TASK1_ROOT.exists():
+    os.environ.setdefault("TASK1_PROJECT_ROOT", str(TASK1_ROOT))
 
 task1_tools = _load_module(
     "task1_triage_tools",
     TASK1_TOOLS_PATH,
-    "Place 'bounded-tools_project' (or 'Task-01-Bounded-Tools') next to this repo or set TASK1_PROJECT_ROOT.",
+    "Place 'Define-bounded-tools-TASK-1' (or 'bounded-tools_project') next to this repo or set TASK1_PROJECT_ROOT.",
 )
 task2_agent_mod = _load_module(
     "task2_workflow_agent",
     TASK2_AGENT_PATH,
-    "Place 'task 2 -agent workflow' (or 'agent-workflow-task-02') next to this repo or set TASK2_PROJECT_ROOT.",
+    "Place 'agent-workflow-task-02' (or 'task 2 -agent workflow') next to this repo or set TASK2_PROJECT_ROOT.",
 )
 
 DATASET_FIELDS: tuple[str, ...] = task1_tools.DATASET_FIELDS
@@ -821,7 +822,7 @@ def write_outputs(
     invalid_json: list[dict[str, Any]],
     failure_json: list[dict[str, Any]],
 ) -> list[dict[str, str]]:
-    """Write outputs/permission_test_results.csv, failure_test_results.json, and validation_results.csv."""
+    """Write outputs/permission_test_results.csv, test_execution_trace.json, and validation_results.csv."""
     OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)
 
     all_detail_rows = normal_csv + auth_csv + invalid_csv + failure_csv
@@ -866,7 +867,7 @@ def write_outputs(
         "invalid_inputs": invalid_json,
         "controlled_tool_failures": failure_json,
     }
-    with FAILURE_TEST_RESULTS_JSON.open("w", encoding="utf-8") as handle:
+    with TEST_EXECUTION_TRACE_JSON.open("w", encoding="utf-8") as handle:
         json.dump(trace_bundle, handle, indent=2)
 
     # Read original validation-template (2).csv to preserve its exact columns and T01-T03 rows.
@@ -981,7 +982,7 @@ def write_outputs(
             ),
             "pass_fail": "PASS" if fail_pass else "FAIL",
             "evidence": (
-                "outputs/failure_test_results.json (FAIL-01..FAIL-06); "
+                "outputs/test_execution_trace.json (FAIL-01..FAIL-06); "
                 "tests/test_permissions_and_failures.py::TestPermissionsAndFailures::test_controlled_tool_failures_handled_safely"
             ),
         },
@@ -1032,7 +1033,7 @@ def main() -> None:
     )
     print(f"Wrote {len(validation_rows)} validation rows -> {VALIDATION_RESULTS_CSV.relative_to(TASK3_ROOT)}")
     print(f"Wrote detailed CSV -> {PERMISSION_TEST_RESULTS_CSV.relative_to(TASK3_ROOT)}")
-    print(f"Wrote detailed JSON -> {FAILURE_TEST_RESULTS_JSON.relative_to(TASK3_ROOT)}")
+    print(f"Wrote detailed JSON -> {TEST_EXECUTION_TRACE_JSON.relative_to(TASK3_ROOT)}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,51 @@
+name: Task 03 Permission and Failure Tests
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout Task 03 (this repository)
+        uses: actions/checkout@v4
+        with:
+          path: Task-3-Test-permissions-and-failures
+
+      - name: Checkout Task 01 dependency (Define-bounded-tools-TASK-1)
+        uses: actions/checkout@v4
+        with:
+          repository: shamkrishnak732/Define-bounded-tools-TASK-1
+          path: Define-bounded-tools-TASK-1
+
+      - name: Checkout Task 02 dependency (agent-workflow-task-02)
+        uses: actions/checkout@v4
+        with:
+          repository: shamkrishnak732/agent-workflow-task-02
+          path: agent-workflow-task-02
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run Task 03 permission & failure runner
+        working-directory: Task-3-Test-permissions-and-failures
+        env:
+          TASK1_PROJECT_ROOT: ${{ github.workspace }}/Define-bounded-tools-TASK-1
+          TASK2_PROJECT_ROOT: ${{ github.workspace }}/agent-workflow-task-02
+        run: python -B -m src.permission_failure_runner
+
+      - name: Run Task 03 automated unit tests
+        working-directory: Task-3-Test-permissions-and-failures
+        env:
+          TASK1_PROJECT_ROOT: ${{ github.workspace }}/Define-bounded-tools-TASK-1
+          TASK2_PROJECT_ROOT: ${{ github.workspace }}/agent-workflow-task-02
+        run: python -B -m unittest discover -s tests -v

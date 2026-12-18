@@ -13,7 +13,6 @@ from src.permission_failure_runner import (
     ACTION_DECISION_RULES,
     ALLOWED_ROLES,
     DATASET_FIELDS,
-    FAILURE_TEST_RESULTS_JSON,
     ORIGINAL_DATA_DICTIONARY_CSV,
     ORIGINAL_MOCK_INPUT_JSON,
     ORIGINAL_PRACTICE_CSV,
@@ -23,6 +22,7 @@ from src.permission_failure_runner import (
     TASK2_AGENT_PATH,
     TASK2_BASELINE_OUTPUT_PATH,
     TASK3_ROOT,
+    TEST_EXECUTION_TRACE_JSON,
     VALIDATION_RESULTS_CSV,
     WORKING_PRACTICE_CSV,
     SafeWorkflowExecutor,
@@ -188,7 +188,7 @@ class TestPermissionsAndFailures(unittest.TestCase):
         self.assertTrue(all(r["pass_fail"] == "PASS" for r in detail_rows))
         self.assertTrue(all(r["executed"] == "false" for r in detail_rows))
 
-        with FAILURE_TEST_RESULTS_JSON.open("r", encoding="utf-8") as handle:
+        with TEST_EXECUTION_TRACE_JSON.open("r", encoding="utf-8") as handle:
             trace_bundle = json.load(handle)
         self.assertEqual(trace_bundle["counts"]["total_scenarios"], 47)
         self.assertEqual(trace_bundle["counts"]["total_passed"], 47)
